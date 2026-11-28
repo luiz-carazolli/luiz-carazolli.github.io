@@ -27,11 +27,14 @@ def page(path, title, description, body, active='index.html', math=False):
     nav = ''.join(f'<a href="{prefix}{url}"' + (' aria-current="page"' if active == url else '') + f'>{label}</a>' for url,label in NAV)
     canonical = f'<link rel="canonical" href="{e(SITE_URL+"/"+path)}"><meta property="og:url" content="{e(SITE_URL+"/"+path)}">' if SITE_URL else ''
     image = f'<meta property="og:image" content="{e(SITE_URL)}/assets/luiz-carazolli.jpeg"><meta property="og:image:alt" content="Portrait of Luiz Carazolli">' if SITE_URL else ''
+    google_verification = ''
+    if path == 'index.html':
+        google_verification = '<meta name="google-site-verification" content="K7FDFg5v5QPXuQtYLnx3MFBJNmNRh-FcVrO2ipwxv6c" />'
     schema = {'@context':'https://schema.org','@type':'Person','name':profile['full_name'],'alternateName':profile['name'],'jobTitle':profile['role'],'affiliation':{'@type':'CollegeOrUniversity','name':'University of Campinas'},'sameAs':[profile[k] for k in ['github','scholar','linkedin','lattes'] if profile.get(k)]}
     if SITE_URL: schema['url'] = SITE_URL
     html = f'''<!doctype html>
 <html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{e(title)} | Luiz Carazolli</title><meta name="description" content="{e(description)}"><meta name="theme-color" content="#111c29">
+<title>{e(title)} | Luiz Carazolli</title><meta name="description" content="{e(description)}"><meta name="theme-color" content="#111c29">{google_verification}
 <meta property="og:title" content="{e(title)} | Luiz Carazolli"><meta property="og:description" content="{e(description)}"><meta property="og:type" content="{'article' if math else 'website'}"><meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary">{canonical}{image}
 <link rel="icon" type="image/svg+xml" href="{prefix}assets/favicon.svg"><link rel="stylesheet" href="{prefix}assets/style.css?v={STYLE_VERSION}">
 {f'<link rel="stylesheet" href="{prefix}assets/vendor/katex/katex.min.css">' if math else ''}
